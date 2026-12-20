@@ -1,6 +1,6 @@
 {
 	"Id": "PersistentLocos",
-	"Version": "1.06.04",
+	"Version": "1.07.00",
 	"DisplayName": "PersistentLocos",
 	"Author": "CJ187",
 	"EntryMethod": "PersistentLocos.Main.Load",
@@ -8,5 +8,5 @@
 	"ManagerVersion": "0.27.2",
 	"LoadAfter": [ "Multiplayer", "LocoOwnership" ],
 	"HomePage": "https://www.nexusmods.com/derailvalley/mods/1159",
-	"Repository": "https://github.com/gercj187/PersistentLocos/blob/main/repository.json"
+	"Repository": "https://raw.githubusercontent.com/gercj187/PersistentLocos/refs/heads/main/repository.json"
 }

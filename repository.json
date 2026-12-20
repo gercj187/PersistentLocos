@@ -2,6 +2,12 @@
 	"Releases": [
 		{
 			"Id": "PersistentLocos",
+			"Version": "1.07.00",
+			"DownloadUrl": "https://github.com/gercj187/PersistentLocos/releases/download/PersistentLocos/PersistentLocos_v1.07.00.zip",
+			"changelog": "Complete rework, multiplayer integration, translations for all 26 game languages, performance optimizations, NullReferenceException fixes"
+		},
+		{
+			"Id": "PersistentLocos",
 			"Version": "1.06.0",
 			"DownloadUrl": "https://github.com/gercj187/PersistentLocos/releases/download/PersistentLocos/PersistentLocos_v1.06.0.zip"
 		}
