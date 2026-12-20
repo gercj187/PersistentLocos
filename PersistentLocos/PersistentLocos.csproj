@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+		WICHTIG: Diese DLL referenziert MultiplayerAPI NICHT. Alles, was die API braucht, liegt in
+		PersistentLocos.Multiplayer.dll und wird nur geladen, wenn die Multiplayer-Mod aktiv ist.
+		Spielpfad: Directory.Build.props (automatisch).
+		"dotnet build" im Hauptordner baut ueber PersistentLocos.sln beide Projekte (Hauptmod + .Multiplayer).
+	-->
+	<PropertyGroup>
+		<AssemblyName>PersistentLocos</AssemblyName>
+		<RootNamespace>PersistentLocos</RootNamespace>
+		<TargetFramework>net48</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<WarningsAsErrors>CS8600;CS8602;CS8603</WarningsAsErrors>
+	</PropertyGroup>
+
+	<!-- Derail Valley + Unity (Private=false: Spiel-DLLs NICHT in den Build kopieren) -->
+	<ItemGroup>
+		<Reference Include="$(DvManaged)\Assembly-CSharp.dll" Private="false" />
+		<Reference Include="$(DvManaged)\DV.*.dll" Private="false" />
+		<Reference Include="$(DvManaged)\WorldStreamer.dll" Private="false" />
+		<Reference Include="$(DvManaged)\Newtonsoft.Json.dll" Private="false" />
+		<Reference Include="$(DvManaged)\UnityEngine.dll" Private="false" />
+		<Reference Include="$(DvManaged)\UnityEngine.*Module.dll" Private="false" />
+		<Reference Include="$(DvManaged)\Unity.TextMeshPro.dll" Private="false" />
+		<!-- TMP_Text erbt von UnityEngine.UI.MaskableGraphic (ServicePrices: Pitstop-Titel) -->
+		<Reference Include="$(DvManaged)\UnityEngine.UI.dll" Private="false" />
+		<!-- Spielsprache: I2 Localization direkt (LocalizationManager.OnLocalizeEvent / CurrentLanguageCode) -->
+		<Reference Include="$(DvManaged)\I2.Localization.dll" Private="false" />
+	</ItemGroup>
+
+	<!-- Mod Loader (bringt Harmony mit) -->
+	<ItemGroup>
+		<PackageReference Include="UnityModManager" Version="0.27.2" />
+	</ItemGroup>
+
+	<!-- Null Checking -->
+	<ItemGroup>
+		<PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="all" />
+	</ItemGroup>
+
+	<!-- Nach dem Build in ../build/ kopieren; packen nur ueber build.ps1 (intern) bzw. update.ps1 (Release) -->
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="../build/" />
+	</Target>
+</Project>
