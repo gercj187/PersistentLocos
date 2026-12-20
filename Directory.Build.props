@@ -1,0 +1,24 @@
+<Project>
+	<!--
+		Spielpfad automatisch finden (Desktop S:, Laptop C:\GAMES, Standard-Steam-Pfade).
+		Eigener Pfad: Umgebungsvariable DV_INSTALL_DIR setzen oder "dotnet build -p:DvInstallDir=...".
+		build.ps1 liest die <DvInstallDir>-Eintraege ebenfalls (Mods-Ordner fuer die Installation).
+	-->
+	<PropertyGroup>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And '$(DV_INSTALL_DIR)' != ''">$(DV_INSTALL_DIR)</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('S:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed')">S:\SteamLibrary\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('C:\GAMES\Steam\steamapps\common\Derail Valley\DerailValley_Data\Managed')">C:\GAMES\Steam\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('C:\Program Files (x86)\Steam\steamapps\common\Derail Valley\DerailValley_Data\Managed')">C:\Program Files (x86)\Steam\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('C:\Program Files\Steam\steamapps\common\Derail Valley\DerailValley_Data\Managed')">C:\Program Files\Steam\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('D:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed')">D:\SteamLibrary\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('E:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed')">E:\SteamLibrary\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('F:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed')">F:\SteamLibrary\steamapps\common\Derail Valley</DvInstallDir>
+		<DvInstallDir Condition="'$(DvInstallDir)' == '' And Exists('G:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed')">G:\SteamLibrary\steamapps\common\Derail Valley</DvInstallDir>
+
+		<DvManaged Condition="'$(DvManaged)' == ''">$(DvInstallDir)\DerailValley_Data\Managed</DvManaged>
+	</PropertyGroup>
+
+	<Target Name="DvCheckGamePath" BeforeTargets="ResolveAssemblyReferences" Condition="'$(DvSkipGameCheck)' != 'true' And !Exists('$(DvManaged)\Assembly-CSharp.dll')">
+		<Error Text="Derail Valley nicht gefunden. Bitte DV_INSTALL_DIR setzen (Ordner mit DerailValley_Data) oder dotnet build -p:DvInstallDir=&quot;...\Derail Valley&quot;." />
+	</Target>
+</Project>
